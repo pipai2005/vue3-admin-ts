@@ -6,6 +6,10 @@ import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 export default defineConfig({
+  server: {
+    host: '0.0.0.0',
+    allowedHosts: true,
+  },
   plugins: [
     vue(),
     AutoImport({
@@ -22,6 +26,12 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
+  },
+  preview: {
+    // 部署到沙箱时需要监听所有网卡，并放行反向代理域名。
+    // Vite 8 默认只认 localhost，不加这两行线上会被 "Blocked request" 拦下。
+    host: '0.0.0.0',
+    allowedHosts: true,
   },
   build: {
     // Vite 8 底层是 Rolldown，拆包配置走 build.rolldownOptions.output。
