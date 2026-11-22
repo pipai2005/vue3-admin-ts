@@ -21,7 +21,10 @@
 
 ## 在线演示
 
-> 项目部署后可在此填写演示地址。当前为本地 Mock 环境，所有数据由 MSW 拦截生成。
+**[点击在线预览](https://vue3-admin-ts.app.workbuddy.host/?sharecode=5NKZE2IOAC)**
+
+> 线上与本地一致，所有数据由浏览器端 MSW 拦截生成，无需后端。
+> 演示账号：`admin` / `editor` / `viewer`，密码统一为 `058871`。
 
 ## 本地运行
 
