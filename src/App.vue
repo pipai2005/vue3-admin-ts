@@ -10,7 +10,12 @@ let instance: ReturnType<typeof ElLoading.service> | null = null
 
 watch(pendingCount, (count) => {
   if (count > 0 && !instance) {
-    instance = ElLoading.service({ fullscreen: true, lock: true, text: '加载中…', background: 'rgba(0,0,0,0.3)' })
+    instance = ElLoading.service({
+      fullscreen: true,
+      lock: true,
+      text: '加载中…',
+      background: 'rgba(0,0,0,0.3)',
+    })
   } else if (count === 0 && instance) {
     instance.close()
     instance = null

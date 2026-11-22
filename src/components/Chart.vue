@@ -14,8 +14,12 @@ import type { EChartsCoreOption } from 'echarts/core'
 
 // 只注册用到的图表和组件，避免整包引入（体积优化点）
 echarts.use([
-  LineChart, PieChart,
-  GridComponent, TooltipComponent, LegendComponent, TitleComponent,
+  LineChart,
+  PieChart,
+  GridComponent,
+  TooltipComponent,
+  LegendComponent,
+  TitleComponent,
   CanvasRenderer,
 ])
 

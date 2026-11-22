@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { EChartsCoreOption } from 'echarts/core'
-import { User, ShoppingCart, Money, TrendCharts, PieChart, DataLine } from '@element-plus/icons-vue'
+import {
+  User,
+  ShoppingCart,
+  Money,
+  TrendCharts,
+  PieChart,
+  DataLine,
+} from '@element-plus/icons-vue'
 import { dashboardApi } from '@/api'
 import { useThemeStore } from '@/stores/theme'
 import { useUserStore } from '@/stores/user'
@@ -53,13 +60,15 @@ const trendOption = computed<EChartsCoreOption>(() => {
       axisLabel: { color: c.axis },
       splitLine: { lineStyle: { color: c.split } },
     },
-    series: [{
-      name: '访问量',
-      type: 'line',
-      smooth: true,
-      areaStyle: { opacity: 0.15 },
-      data: stats.value?.trend.map((t) => t.value) ?? [],
-    }],
+    series: [
+      {
+        name: '访问量',
+        type: 'line',
+        smooth: true,
+        areaStyle: { opacity: 0.15 },
+        data: stats.value?.trend.map((t) => t.value) ?? [],
+      },
+    ],
   }
 })
 
@@ -69,14 +78,16 @@ const categoryOption = computed<EChartsCoreOption>(() => {
     color: c.palette,
     tooltip: { trigger: 'item' },
     legend: { bottom: 0, textStyle: { color: c.legend } },
-    series: [{
-      name: '来源分布',
-      type: 'pie',
-      radius: ['40%', '65%'],
-      label: { color: c.text },
-      itemStyle: { borderColor: c.split, borderWidth: 2 },
-      data: stats.value?.category ?? [],
-    }],
+    series: [
+      {
+        name: '来源分布',
+        type: 'pie',
+        radius: ['40%', '65%'],
+        label: { color: c.text },
+        itemStyle: { borderColor: c.split, borderWidth: 2 },
+        data: stats.value?.category ?? [],
+      },
+    ],
   }
 })
 </script>
@@ -99,30 +110,45 @@ const categoryOption = computed<EChartsCoreOption>(() => {
     <el-row :gutter="20" class="stat-row">
       <el-col :span="8">
         <div class="stat-card stat-teal">
-          <div class="stat-icon"><el-icon><User /></el-icon></div>
+          <div class="stat-icon">
+            <el-icon><User /></el-icon>
+          </div>
           <div class="stat-body">
             <span class="stat-label">用户总数</span>
-            <el-statistic :value="stats?.users ?? 0" :value-style="{ fontSize: '28px', fontWeight: 700 }" />
+            <el-statistic
+              :value="stats?.users ?? 0"
+              :value-style="{ fontSize: '28px', fontWeight: 700 }"
+            />
             <span class="stat-foot">较上周 <b class="up">+12.5%</b></span>
           </div>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="stat-card stat-cyan">
-          <div class="stat-icon"><el-icon><ShoppingCart /></el-icon></div>
+          <div class="stat-icon">
+            <el-icon><ShoppingCart /></el-icon>
+          </div>
           <div class="stat-body">
             <span class="stat-label">订单数</span>
-            <el-statistic :value="stats?.orders ?? 0" :value-style="{ fontSize: '28px', fontWeight: 700 }" />
+            <el-statistic
+              :value="stats?.orders ?? 0"
+              :value-style="{ fontSize: '28px', fontWeight: 700 }"
+            />
             <span class="stat-foot">较上周 <b class="up">+8.2%</b></span>
           </div>
         </div>
       </el-col>
       <el-col :span="8">
         <div class="stat-card stat-emerald">
-          <div class="stat-icon"><el-icon><Money /></el-icon></div>
+          <div class="stat-icon">
+            <el-icon><Money /></el-icon>
+          </div>
           <div class="stat-body">
             <span class="stat-label">销售额（元）</span>
-            <el-statistic :value="stats?.sales ?? 0" :value-style="{ fontSize: '28px', fontWeight: 700 }" />
+            <el-statistic
+              :value="stats?.sales ?? 0"
+              :value-style="{ fontSize: '28px', fontWeight: 700 }"
+            />
             <span class="stat-foot">较上周 <b class="up">+23.1%</b></span>
           </div>
         </div>
@@ -135,8 +161,12 @@ const categoryOption = computed<EChartsCoreOption>(() => {
         <el-card shadow="never" class="panel-card">
           <template #header>
             <div class="panel-title">
-              <span class="panel-icon teal"><el-icon><DataLine /></el-icon></span>
-              <div><strong>近 7 日趋势</strong><small>访问量变化概览</small></div>
+              <span class="panel-icon teal"
+                ><el-icon><DataLine /></el-icon
+              ></span>
+              <div>
+                <strong>近 7 日趋势</strong><small>访问量变化概览</small>
+              </div>
             </div>
           </template>
           <Chart :option="trendOption" :theme="themeStore.mode" />
@@ -146,7 +176,9 @@ const categoryOption = computed<EChartsCoreOption>(() => {
         <el-card shadow="never" class="panel-card">
           <template #header>
             <div class="panel-title">
-              <span class="panel-icon cyan"><el-icon><PieChart /></el-icon></span>
+              <span class="panel-icon cyan"
+                ><el-icon><PieChart /></el-icon
+              ></span>
               <div><strong>来源分布</strong><small>各渠道占比</small></div>
             </div>
           </template>
@@ -202,7 +234,9 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   border-radius: var(--app-radius);
   box-shadow: var(--app-shadow-sm);
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 .stat-card:hover {
   transform: translateY(-3px);
@@ -220,9 +254,19 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   opacity: 0.5;
   pointer-events: none;
 }
-.stat-teal::after { background: radial-gradient(circle, rgba(92, 181, 167, 0.10), transparent 70%); }
-.stat-cyan::after { background: radial-gradient(circle, rgba(106, 178, 190, 0.10), transparent 70%); }
-.stat-emerald::after { background: radial-gradient(circle, rgba(75, 191, 152, 0.10), transparent 70%); }
+.stat-teal::after {
+  background: radial-gradient(circle, rgba(92, 181, 167, 0.1), transparent 70%);
+}
+.stat-cyan::after {
+  background: radial-gradient(
+    circle,
+    rgba(106, 178, 190, 0.1),
+    transparent 70%
+  );
+}
+.stat-emerald::after {
+  background: radial-gradient(circle, rgba(75, 191, 152, 0.1), transparent 70%);
+}
 
 .stat-icon {
   display: grid;
@@ -233,9 +277,18 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   color: #fff;
   font-size: 24px;
 }
-.stat-teal .stat-icon { background: linear-gradient(135deg, #5cb5a7, #96dcd0); box-shadow: 0 8px 18px rgba(92, 181, 167, 0.24); }
-.stat-cyan .stat-icon { background: linear-gradient(135deg, #6ab2be, #a3dce2); box-shadow: 0 8px 18px rgba(106, 178, 190, 0.24); }
-.stat-emerald .stat-icon { background: linear-gradient(135deg, #4bbf98, #8fdcc0); box-shadow: 0 8px 18px rgba(75, 191, 152, 0.24); }
+.stat-teal .stat-icon {
+  background: linear-gradient(135deg, #5cb5a7, #96dcd0);
+  box-shadow: 0 8px 18px rgba(92, 181, 167, 0.24);
+}
+.stat-cyan .stat-icon {
+  background: linear-gradient(135deg, #6ab2be, #a3dce2);
+  box-shadow: 0 8px 18px rgba(106, 178, 190, 0.24);
+}
+.stat-emerald .stat-icon {
+  background: linear-gradient(135deg, #4bbf98, #8fdcc0);
+  box-shadow: 0 8px 18px rgba(75, 191, 152, 0.24);
+}
 
 .stat-body {
   display: flex;
@@ -251,7 +304,10 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   color: var(--app-text-placeholder);
   margin-top: 4px;
 }
-.stat-foot .up { color: var(--app-success); font-weight: 600; }
+.stat-foot .up {
+  color: var(--app-success);
+  font-weight: 600;
+}
 
 /* 图表面板 */
 .panel-card {
@@ -276,8 +332,14 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   border-radius: 10px;
   font-size: 18px;
 }
-.panel-icon.teal { background: var(--app-gradient-soft); color: var(--app-primary); }
-.panel-icon.cyan { background: linear-gradient(135deg, #f0fbfc, #dff4f6); color: #5a9fab; }
+.panel-icon.teal {
+  background: var(--app-gradient-soft);
+  color: var(--app-primary);
+}
+.panel-icon.cyan {
+  background: linear-gradient(135deg, #f0fbfc, #dff4f6);
+  color: #5a9fab;
+}
 .panel-title strong {
   display: block;
   font-size: 15px;
@@ -290,4 +352,3 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   margin-top: 2px;
 }
 </style>
-

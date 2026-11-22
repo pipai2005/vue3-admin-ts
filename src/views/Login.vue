@@ -2,7 +2,16 @@
 import { ref, reactive, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { User, Lock, ArrowRight, Sunny, Moon, Connection, DataLine, CircleCheckFilled } from '@element-plus/icons-vue'
+import {
+  User,
+  Lock,
+  ArrowRight,
+  Sunny,
+  Moon,
+  Connection,
+  DataLine,
+  CircleCheckFilled,
+} from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
 import { useThemeStore } from '@/stores/theme'
 import type { LoginPayload } from '@/types/api'
@@ -22,8 +31,18 @@ const rules: FormRules = {
 
 // 演示账号快捷填充：点一下自动填入，方便面试官/用户快速体验不同角色
 const demoAccounts = [
-  { role: '超级管理员', username: 'admin', tag: '全部权限', type: 'primary' as const },
-  { role: '编辑', username: 'editor', tag: '编辑权限', type: 'warning' as const },
+  {
+    role: '超级管理员',
+    username: 'admin',
+    tag: '全部权限',
+    type: 'primary' as const,
+  },
+  {
+    role: '编辑',
+    username: 'editor',
+    tag: '编辑权限',
+    type: 'warning' as const,
+  },
   { role: '访客', username: 'viewer', tag: '只读权限', type: 'info' as const },
 ]
 
@@ -61,39 +80,65 @@ async function handleLogin() {
 
       <div class="brand-inner">
         <div class="brand-logo">
-          <span class="logo-mark"><el-icon><DataLine /></el-icon></span>
+          <span class="logo-mark"
+            ><el-icon><DataLine /></el-icon
+          ></span>
           <span class="logo-text">Vue3 Admin</span>
         </div>
 
         <div class="brand-hero">
           <h1>更优雅的<br />企业级管理体验</h1>
-          <p>基于 Vue 3 + TypeScript 现代化技术栈打造，<br />让复杂业务变得简单、高效、可靠。</p>
+          <p>
+            基于 Vue 3 + TypeScript 现代化技术栈打造，<br />让复杂业务变得简单、高效、可靠。
+          </p>
         </div>
 
         <ul class="feature-list">
           <li>
-            <span class="feature-icon"><el-icon><CircleCheckFilled /></el-icon></span>
-            <div><strong>精细权限控制</strong><small>动态路由 + 按钮级鉴权，安全到位</small></div>
+            <span class="feature-icon"
+              ><el-icon><CircleCheckFilled /></el-icon
+            ></span>
+            <div>
+              <strong>精细权限控制</strong
+              ><small>动态路由 + 按钮级鉴权，安全到位</small>
+            </div>
           </li>
           <li>
-            <span class="feature-icon"><el-icon><DataLine /></el-icon></span>
-            <div><strong>数据可视化</strong><small>ECharts 图表，让数据一目了然</small></div>
+            <span class="feature-icon"
+              ><el-icon><DataLine /></el-icon
+            ></span>
+            <div>
+              <strong>数据可视化</strong
+              ><small>ECharts 图表，让数据一目了然</small>
+            </div>
           </li>
           <li>
-            <span class="feature-icon"><el-icon><Connection /></el-icon></span>
-            <div><strong>无感刷新鉴权</strong><small>Token 自动续期，体验流畅不中断</small></div>
+            <span class="feature-icon"
+              ><el-icon><Connection /></el-icon
+            ></span>
+            <div>
+              <strong>无感刷新鉴权</strong
+              ><small>Token 自动续期，体验流畅不中断</small>
+            </div>
           </li>
         </ul>
 
-        <p class="brand-footer">© {{ year }} Vue3 Admin · 专注每一位开发者的效率</p>
+        <p class="brand-footer">
+          © {{ year }} Vue3 Admin · 专注每一位开发者的效率
+        </p>
       </div>
     </section>
 
     <!-- 右侧登录表单区 -->
     <section class="form-side">
-      <el-tooltip :content="themeStore.isDark() ? '切换到亮色' : '切换到暗色'" placement="bottom">
+      <el-tooltip
+        :content="themeStore.isDark() ? '切换到亮色' : '切换到暗色'"
+        placement="bottom"
+      >
         <button class="theme-fab" type="button" @click="themeStore.toggle()">
-          <el-icon><component :is="themeStore.isDark() ? Sunny : Moon" /></el-icon>
+          <el-icon
+            ><component :is="themeStore.isDark() ? Sunny : Moon"
+          /></el-icon>
         </button>
       </el-tooltip>
 
@@ -104,21 +149,49 @@ async function handleLogin() {
         </div>
 
         <div class="login-box">
-          <el-form ref="formRef" :model="form" :rules="rules" @keyup.enter="handleLogin">
+          <el-form
+            ref="formRef"
+            :model="form"
+            :rules="rules"
+            @keyup.enter="handleLogin"
+          >
             <el-form-item prop="username">
-              <el-input v-model="form.username" size="large" placeholder="请输入账号" clearable>
-                <template #prefix><el-icon class="input-icon"><User /></el-icon></template>
+              <el-input
+                v-model="form.username"
+                size="large"
+                placeholder="请输入账号"
+                clearable
+              >
+                <template #prefix
+                  ><el-icon class="input-icon"><User /></el-icon
+                ></template>
               </el-input>
             </el-form-item>
             <el-form-item prop="password">
-              <el-input v-model="form.password" type="password" size="large" show-password placeholder="请输入密码">
-                <template #prefix><el-icon class="input-icon"><Lock /></el-icon></template>
+              <el-input
+                v-model="form.password"
+                type="password"
+                size="large"
+                show-password
+                placeholder="请输入密码"
+              >
+                <template #prefix
+                  ><el-icon class="input-icon"><Lock /></el-icon
+                ></template>
               </el-input>
             </el-form-item>
             <el-form-item>
-              <el-button class="submit-btn" type="primary" size="large" :loading="loading" @click="handleLogin">
+              <el-button
+                class="submit-btn"
+                type="primary"
+                size="large"
+                :loading="loading"
+                @click="handleLogin"
+              >
                 <span>登 录</span>
-                <el-icon v-if="!loading" class="submit-arrow"><ArrowRight /></el-icon>
+                <el-icon v-if="!loading" class="submit-arrow"
+                  ><ArrowRight
+                /></el-icon>
               </el-button>
             </el-form-item>
           </el-form>
@@ -134,7 +207,9 @@ async function handleLogin() {
               :class="{ active: form.username === acc.username }"
               @click="fillAccount(acc.username)"
             >
-              <el-tag :type="acc.type" size="small" effect="light">{{ acc.role }}</el-tag>
+              <el-tag :type="acc.type" size="small" effect="light">{{
+                acc.role
+              }}</el-tag>
               <strong>{{ acc.username }}</strong>
               <small>{{ acc.tag }}</small>
             </button>
@@ -183,7 +258,11 @@ async function handleLogin() {
   height: 420px;
   top: -140px;
   right: -120px;
-  background: radial-gradient(circle at 30% 30%, rgba(198, 240, 232, 0.5), rgba(92, 181, 167, 0) 70%);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(198, 240, 232, 0.5),
+    rgba(92, 181, 167, 0) 70%
+  );
 }
 
 .orb-2 {
@@ -191,7 +270,11 @@ async function handleLogin() {
   height: 340px;
   bottom: -120px;
   left: -80px;
-  background: radial-gradient(circle at 50% 50%, rgba(150, 220, 208, 0.32), rgba(92, 181, 167, 0) 70%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(150, 220, 208, 0.32),
+    rgba(92, 181, 167, 0) 70%
+  );
 }
 
 .grid-lines {
@@ -202,7 +285,11 @@ async function handleLogin() {
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 80%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 80%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.6),
+    transparent 80%
+  );
 }
 
 .brand-inner {
@@ -327,7 +414,10 @@ async function handleLogin() {
   font-size: 18px;
   cursor: pointer;
   box-shadow: var(--app-shadow-sm);
-  transition: color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition:
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .theme-fab:hover {
@@ -364,7 +454,9 @@ async function handleLogin() {
   border: 1px solid var(--app-border-light);
   border-radius: var(--app-radius-lg);
   box-shadow: var(--app-shadow);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .login-box :deep(.el-form-item) {
@@ -376,7 +468,9 @@ async function handleLogin() {
   border-radius: var(--app-radius-sm);
   box-shadow: 0 0 0 1px var(--app-border) inset;
   background: var(--app-surface-2);
-  transition: box-shadow 0.2s, background 0.2s;
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
 }
 
 .login-box :deep(.el-input__wrapper:hover) {
@@ -404,7 +498,10 @@ async function handleLogin() {
   font-weight: 600;
   letter-spacing: 4px;
   box-shadow: 0 8px 20px rgba(92, 181, 167, 0.24);
-  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
 }
 
 .submit-btn:hover {
@@ -455,7 +552,11 @@ async function handleLogin() {
   border-radius: var(--app-radius-sm);
   background: var(--app-surface-2);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .demo-item:hover {

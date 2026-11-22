@@ -2,8 +2,16 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  Odometer, User, Setting, Fold, Expand, SwitchButton, Sunny, Moon,
-  DataLine, Location,
+  Odometer,
+  User,
+  Setting,
+  Fold,
+  Expand,
+  SwitchButton,
+  Sunny,
+  Moon,
+  DataLine,
+  Location,
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
 import { useThemeStore } from '@/stores/theme'
@@ -29,7 +37,9 @@ const menuRoutes = computed(() => {
 })
 
 // 用户名首字母做头像兜底
-const avatarText = computed(() => userStore.userInfo?.name?.charAt(0).toUpperCase() || 'U')
+const avatarText = computed(
+  () => userStore.userInfo?.name?.charAt(0).toUpperCase() || 'U',
+)
 
 async function logout() {
   await userStore.logout() // 内部会移除动态路由，防止换账号残留旧菜单
@@ -42,7 +52,9 @@ async function logout() {
     <el-aside :width="collapsed ? '72px' : '230px'" class="aside">
       <!-- 品牌头 -->
       <div class="brand-header" :class="{ collapsed }">
-        <span class="brand-mark"><el-icon><DataLine /></el-icon></span>
+        <span class="brand-mark"
+          ><el-icon><DataLine /></el-icon
+        ></span>
         <span v-if="!collapsed" class="brand-name">Vue3 Admin</span>
       </div>
 
@@ -56,8 +68,14 @@ async function logout() {
         active-text-color="#ffffff"
         class="side-menu"
       >
-        <el-menu-item v-for="item in menuRoutes" :key="String(item.name)" :index="`/${item.path}`">
-          <el-icon v-if="item.meta?.icon"><component :is="iconMap[item.meta.icon]" /></el-icon>
+        <el-menu-item
+          v-for="item in menuRoutes"
+          :key="String(item.name)"
+          :index="`/${item.path}`"
+        >
+          <el-icon v-if="item.meta?.icon"
+            ><component :is="iconMap[item.meta.icon]"
+          /></el-icon>
           <template #title>{{ item.meta?.title }}</template>
         </el-menu-item>
       </el-menu>
@@ -78,9 +96,14 @@ async function logout() {
         </div>
 
         <div class="user-info">
-          <el-tooltip :content="themeStore.isDark() ? '切换到亮色' : '切换到暗色'" placement="bottom">
+          <el-tooltip
+            :content="themeStore.isDark() ? '切换到亮色' : '切换到暗色'"
+            placement="bottom"
+          >
             <button class="icon-btn" type="button" @click="themeStore.toggle()">
-              <el-icon><component :is="themeStore.isDark() ? Sunny : Moon" /></el-icon>
+              <el-icon
+                ><component :is="themeStore.isDark() ? Sunny : Moon"
+              /></el-icon>
             </button>
           </el-tooltip>
 
@@ -90,7 +113,9 @@ async function logout() {
             <span class="avatar">{{ avatarText }}</span>
             <div class="user-meta">
               <strong>{{ userStore.userInfo?.name }}</strong>
-              <el-tag size="small" effect="light" type="primary">{{ userStore.userInfo?.role }}</el-tag>
+              <el-tag size="small" effect="light" type="primary">{{
+                userStore.userInfo?.role
+              }}</el-tag>
             </div>
           </div>
 
@@ -120,7 +145,9 @@ async function logout() {
   flex-direction: column;
   background: var(--app-sidebar-bg);
   border-right: 1px solid rgba(255, 255, 255, 0.04);
-  transition: width 0.25s ease, background 0.3s ease;
+  transition:
+    width 0.25s ease,
+    background 0.3s ease;
 }
 
 .brand-header {
@@ -191,7 +218,9 @@ async function logout() {
   font-size: 13px;
   cursor: pointer;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 
 .collapse-btn:hover {
@@ -212,7 +241,9 @@ async function logout() {
   padding: 0 28px;
   background: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .breadcrumb {
@@ -254,7 +285,11 @@ async function logout() {
   color: var(--app-text-secondary);
   font-size: 17px;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
 }
 
 .icon-btn:hover {

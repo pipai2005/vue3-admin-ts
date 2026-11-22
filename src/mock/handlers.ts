@@ -1,13 +1,32 @@
 // MSW handlers：模拟真实后端路由。业务代码照常发 axios 请求，网络层被这里拦截
 import { http, HttpResponse, delay } from 'msw'
-import type { ApiResult, UserItem, LoginPayload, LoginData, PageData, DashboardStats } from '@/types/api'
+import type {
+  ApiResult,
+  UserItem,
+  LoginPayload,
+  LoginData,
+  PageData,
+  DashboardStats,
+} from '@/types/api'
 import {
-  getUsers, saveUsers, verifyAccount, getUserInfoByToken,
-  issueToken, verifyToken,
+  getUsers,
+  saveUsers,
+  verifyAccount,
+  getUserInfoByToken,
+  issueToken,
+  verifyToken,
 } from './db'
 
-const ok = <T>(data: T, message = 'success'): ApiResult<T> => ({ code: 0, message, data })
-const fail = (message: string, code = 1): ApiResult<null> => ({ code, message, data: null })
+const ok = <T>(data: T, message = 'success'): ApiResult<T> => ({
+  code: 0,
+  message,
+  data,
+})
+const fail = (message: string, code = 1): ApiResult<null> => ({
+  code,
+  message,
+  data: null,
+})
 
 // 从请求头取 access token 并校验；失效返回 null，由各 handler 决定返回 401
 function auth(request: Request): ReturnType<typeof getUserInfoByToken> {
@@ -18,7 +37,8 @@ function auth(request: Request): ReturnType<typeof getUserInfoByToken> {
   return getUserInfoByToken(payload.sub)
 }
 
-const UNAUTHORIZED = () => HttpResponse.json(fail('登录已过期', 401), { status: 401 })
+const UNAUTHORIZED = () =>
+  HttpResponse.json(fail('登录已过期', 401), { status: 401 })
 
 export const handlers = [
   // 1. 登录
@@ -39,7 +59,8 @@ export const handlers = [
     await delay(200)
     const body = (await request.json()) as { refreshToken: string }
     const payload = verifyToken(body.refreshToken, 'refresh')
-    if (!payload) return HttpResponse.json(fail('refreshToken 无效', 401), { status: 401 })
+    if (!payload)
+      return HttpResponse.json(fail('refreshToken 无效', 401), { status: 401 })
     return HttpResponse.json(ok({ token: issueToken(payload.sub, 'access') }))
   }),
 
@@ -62,7 +83,11 @@ export const handlers = [
     let list = getUsers()
     if (keyword) {
       const kw = keyword.toLowerCase()
-      list = list.filter((u) => u.name.toLowerCase().includes(kw) || u.email.toLowerCase().includes(kw))
+      list = list.filter(
+        (u) =>
+          u.name.toLowerCase().includes(kw) ||
+          u.email.toLowerCase().includes(kw),
+      )
     }
     if (status) list = list.filter((u) => u.status === status)
     const total = list.length
@@ -92,7 +117,8 @@ export const handlers = [
     const users = getUsers()
     const id = Number(params.id)
     const index = users.findIndex((u) => u.id === id)
-    if (index === -1) return HttpResponse.json(fail('用户不存在'), { status: 404 })
+    if (index === -1)
+      return HttpResponse.json(fail('用户不存在'), { status: 404 })
     users[index] = { ...users[index], ...body, id }
     saveUsers(users)
     return HttpResponse.json(ok(users[index]))

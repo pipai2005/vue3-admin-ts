@@ -58,7 +58,16 @@ export const useUserStore = defineStore('user', () => {
   }
 
   return {
-    token, userInfo, permissions, isRoutesLoaded, addedRouteNames,
-    hasPermission, login, fetchUserInfo, markRoutesLoaded, resetRoutes, logout,
+    token,
+    userInfo,
+    permissions,
+    isRoutesLoaded,
+    addedRouteNames,
+    hasPermission,
+    login,
+    fetchUserInfo,
+    markRoutesLoaded,
+    resetRoutes,
+    logout,
   }
 })

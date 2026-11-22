@@ -6,7 +6,7 @@
 
 export interface ExportColumn<T> {
   key: keyof T & string
-  title: string                       // Excel 表头的中文名
+  title: string // Excel 表头的中文名
   formatter?: (row: T) => string | number
 }
 
@@ -21,19 +21,26 @@ export async function exportToExcel<T extends object>(
   // json_to_sheet 的 header 用我们给的中文 title；数据按 columns 顺序取值
   const header = columns.map((c) => c.title)
   const body = rows.map((row) =>
-    columns.map((c) => (c.formatter ? c.formatter(row) : (row[c.key] as string | number))),
+    columns.map((c) =>
+      c.formatter ? c.formatter(row) : (row[c.key] as string | number),
+    ),
   )
   const sheet = XLSX.utils.aoa_to_sheet([header, ...body])
 
   // 设置列宽（中文按 2 字符宽估算），不然默认是 8 很挤
-  sheet['!cols'] = columns.map((c) => ({ wch: Math.max(c.title.length * 2 + 2, 10) }))
+  sheet['!cols'] = columns.map((c) => ({
+    wch: Math.max(c.title.length * 2 + 2, 10),
+  }))
 
   const book = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(book, sheet, 'Sheet1')
 
   // 用 write 生成二进制 → Blob → 创建 a 标签点一下 → 释放 URL。
   // 不用 writeFile 是因为浏览器端 writeFile 内部也是这套，自己写可控且能加时间戳。
-  const buffer = XLSX.write(book, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer
+  const buffer = XLSX.write(book, {
+    bookType: 'xlsx',
+    type: 'array',
+  }) as ArrayBuffer
   const blob = new Blob([buffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   })

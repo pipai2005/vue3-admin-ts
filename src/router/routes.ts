@@ -31,7 +31,11 @@ export const asyncRoutes: RouteRecordRaw[] = [
         path: 'dashboard',
         name: 'Dashboard',
         component: () => import('@/views/Dashboard.vue'),
-        meta: { title: '工作台', icon: 'Odometer', permissions: ['dashboard:view'] },
+        meta: {
+          title: '工作台',
+          icon: 'Odometer',
+          permissions: ['dashboard:view'],
+        },
       },
       {
         path: 'system/users',
@@ -43,7 +47,11 @@ export const asyncRoutes: RouteRecordRaw[] = [
         path: 'system/config',
         name: 'SystemConfig',
         component: () => import('@/views/system/SystemConfig.vue'),
-        meta: { title: '系统设置', icon: 'Setting', permissions: ['system:config'] },
+        meta: {
+          title: '系统设置',
+          icon: 'Setting',
+          permissions: ['system:config'],
+        },
       },
     ],
   },

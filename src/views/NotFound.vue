@@ -13,7 +13,9 @@ const router = useRouter()
     </div>
     <h2>页面走丢了</h2>
     <p>你访问的页面不存在，或者当前账号没有访问权限</p>
-    <el-button type="primary" round @click="router.push('/')">返回首页</el-button>
+    <el-button type="primary" round @click="router.push('/')"
+      >返回首页</el-button
+    >
   </div>
 </template>
 
@@ -57,8 +59,16 @@ const router = useRouter()
   border: 2px dashed var(--app-primary-light);
   opacity: 0.4;
 }
-.ring-1 { width: 220px; height: 140px; transform: rotate(-18deg); }
-.ring-2 { width: 180px; height: 180px; transform: rotate(24deg); }
+.ring-1 {
+  width: 220px;
+  height: 140px;
+  transform: rotate(-18deg);
+}
+.ring-2 {
+  width: 180px;
+  height: 180px;
+  transform: rotate(24deg);
+}
 
 .not-found h2 {
   font-size: 24px;

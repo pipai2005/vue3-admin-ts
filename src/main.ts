@@ -24,7 +24,11 @@ app.directive('permission', permission)
 // 关键：app.use(router) 会触发首次导航，必须等路由表补齐后再调用，
 // 否则访问 / 时匹配不到根路由，报 "[Vue Router warn]: No match found for location with path '/'"。
 async function bootstrap() {
-  const [{ worker }, { HttpNetworkFrame }, { default: router, injectDynamicRoutes }] = await Promise.all([
+  const [
+    { worker },
+    { HttpNetworkFrame },
+    { default: router, injectDynamicRoutes },
+  ] = await Promise.all([
     import('./mock/browser'),
     import('msw/experimental'),
     import('./router'),

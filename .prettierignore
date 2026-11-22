@@ -1,0 +1,6 @@
+dist
+node_modules
+pnpm-lock.yaml
+public/mockServiceWorker.js
+src/types/auto-imports.d.ts
+src/types/components.d.ts

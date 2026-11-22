@@ -18,7 +18,12 @@ const query = reactive({ page: 1, pageSize: 10 })
 
 const dialogVisible = ref(false)
 const editing = ref<UserItem | null>(null)
-const form = reactive({ name: '', email: '', role: 'viewer' as UserItem['role'], status: 'active' as UserItem['status'] })
+const form = reactive({
+  name: '',
+  email: '',
+  role: 'viewer' as UserItem['role'],
+  status: 'active' as UserItem['status'],
+})
 
 const dialogTitle = computed(() => (editing.value ? '编辑用户' : '新增用户'))
 
@@ -53,7 +58,12 @@ function openCreate() {
 function openEdit(data: unknown) {
   const row = data as UserItem
   editing.value = row
-  Object.assign(form, { name: row.name, email: row.email, role: row.role, status: row.status })
+  Object.assign(form, {
+    name: row.name,
+    email: row.email,
+    role: row.role,
+    status: row.status,
+  })
   dialogVisible.value = true
 }
 
@@ -74,8 +84,17 @@ const exportColumns: ExportColumn<UserItem>[] = [
   { key: 'id', title: 'ID' },
   { key: 'name', title: '姓名' },
   { key: 'email', title: '邮箱' },
-  { key: 'role', title: '角色', formatter: (r) => ({ admin: '管理员', editor: '编辑', viewer: '访客' })[r.role] },
-  { key: 'status', title: '状态', formatter: (r) => (r.status === 'active' ? '启用' : '禁用') },
+  {
+    key: 'role',
+    title: '角色',
+    formatter: (r) =>
+      ({ admin: '管理员', editor: '编辑', viewer: '访客' })[r.role],
+  },
+  {
+    key: 'status',
+    title: '状态',
+    formatter: (r) => (r.status === 'active' ? '启用' : '禁用'),
+  },
   { key: 'createdAt', title: '创建时间' },
 ]
 
@@ -98,7 +117,10 @@ async function doExport(rows: UserItem[], filename: string) {
 async function exportAll() {
   exporting.value = true
   try {
-    const data = await userApi.exportAll({ keyword: keyword.value, status: status.value })
+    const data = await userApi.exportAll({
+      keyword: keyword.value,
+      status: status.value,
+    })
     doExport(data.list, '用户列表_全部')
   } finally {
     exporting.value = false
@@ -111,7 +133,9 @@ async function exportCurrent() {
 
 async function remove(data: unknown) {
   const row = data as UserItem
-  await ElMessageBox.confirm(`确认删除用户「${row.name}」？`, '提示', { type: 'warning' })
+  await ElMessageBox.confirm(`确认删除用户「${row.name}」？`, '提示', {
+    type: 'warning',
+  })
   await userApi.remove(row.id)
   ElMessage.success('删除成功')
   fetchList()
@@ -123,26 +147,55 @@ async function remove(data: unknown) {
     <template #header>
       <div class="header">
         <div class="title-wrap">
-          <span class="title-icon"><el-icon><User /></el-icon></span>
+          <span class="title-icon"
+            ><el-icon><User /></el-icon
+          ></span>
           <div>
             <strong>用户管理</strong>
             <small>管理系统成员与访问权限</small>
           </div>
         </div>
         <div class="actions">
-          <el-button v-permission="'user:list'" size="small" :loading="exporting" @click="exportAll">导出全部</el-button>
-          <el-button v-permission="'user:list'" size="small" @click="exportCurrent">导出当前页</el-button>
-          <el-button v-permission="'user:add'" type="primary" size="small" @click="openCreate">新增用户</el-button>
+          <el-button
+            v-permission="'user:list'"
+            size="small"
+            :loading="exporting"
+            @click="exportAll"
+            >导出全部</el-button
+          >
+          <el-button
+            v-permission="'user:list'"
+            size="small"
+            @click="exportCurrent"
+            >导出当前页</el-button
+          >
+          <el-button
+            v-permission="'user:add'"
+            type="primary"
+            size="small"
+            @click="openCreate"
+            >新增用户</el-button
+          >
         </div>
       </div>
     </template>
 
     <el-form inline>
       <el-form-item>
-        <el-input v-model="keyword" placeholder="搜索姓名" clearable style="width: 200px" />
+        <el-input
+          v-model="keyword"
+          placeholder="搜索姓名"
+          clearable
+          style="width: 200px"
+        />
       </el-form-item>
       <el-form-item>
-        <el-select v-model="status" placeholder="状态" clearable style="width: 120px">
+        <el-select
+          v-model="status"
+          placeholder="状态"
+          clearable
+          style="width: 120px"
+        >
           <el-option label="启用" value="active" />
           <el-option label="禁用" value="disabled" />
         </el-select>
@@ -152,14 +205,17 @@ async function remove(data: unknown) {
       </el-form-item>
     </el-form>
 
-    <el-table :data="list" v-loading="loading" size="small" border>
+    <el-table v-loading="loading" :data="list" size="small" border>
       <el-table-column prop="id" label="ID" width="60" />
       <el-table-column prop="name" label="姓名" />
       <el-table-column prop="email" label="邮箱" />
       <el-table-column prop="role" label="角色" width="90" />
       <el-table-column prop="status" label="状态" width="90">
         <template #default="{ row }">
-          <el-tag :type="row.status === 'active' ? 'success' : 'info'" size="small">
+          <el-tag
+            :type="row.status === 'active' ? 'success' : 'info'"
+            size="small"
+          >
             {{ row.status === 'active' ? '启用' : '禁用' }}
           </el-tag>
         </template>
@@ -167,19 +223,37 @@ async function remove(data: unknown) {
       <el-table-column prop="createdAt" label="创建时间" width="120" />
       <el-table-column label="操作" width="180" fixed="right">
         <template #default="{ row }">
-          <el-button v-permission="'user:edit'" link type="primary" size="small" @click="openEdit(row)">编辑</el-button>
-          <el-button v-permission="'user:delete'" link type="danger" size="small" @click="remove(row)">删除</el-button>
-          <span v-if="!userStore.hasPermission(['user:edit', 'user:delete'])" class="readonly">只读</span>
+          <el-button
+            v-permission="'user:edit'"
+            link
+            type="primary"
+            size="small"
+            @click="openEdit(row)"
+            >编辑</el-button
+          >
+          <el-button
+            v-permission="'user:delete'"
+            link
+            type="danger"
+            size="small"
+            @click="remove(row)"
+            >删除</el-button
+          >
+          <span
+            v-if="!userStore.hasPermission(['user:edit', 'user:delete'])"
+            class="readonly"
+            >只读</span
+          >
         </template>
       </el-table-column>
     </el-table>
 
     <el-pagination
+      v-model:current-page="query.page"
+      v-model:page-size="query.pageSize"
       class="pager"
       layout="total, sizes, prev, pager, next"
       :total="total"
-      v-model:current-page="query.page"
-      v-model:page-size="query.pageSize"
       :page-sizes="[10, 20]"
       @current-change="fetchList"
       @size-change="handleSearch"
@@ -187,8 +261,12 @@ async function remove(data: unknown) {
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="440px">
       <el-form :model="form" label-width="70px">
-        <el-form-item label="姓名"><el-input v-model="form.name" /></el-form-item>
-        <el-form-item label="邮箱"><el-input v-model="form.email" /></el-form-item>
+        <el-form-item label="姓名"
+          ><el-input v-model="form.name"
+        /></el-form-item>
+        <el-form-item label="邮箱"
+          ><el-input v-model="form.email"
+        /></el-form-item>
         <el-form-item label="角色">
           <el-select v-model="form.role" style="width: 100%">
             <el-option label="admin" value="admin" />

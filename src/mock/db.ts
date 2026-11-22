@@ -5,7 +5,14 @@ import type { UserItem, UserInfo } from '@/types/api'
 const USERS_KEY = 'admin_db_users'
 
 const rolePermissions: Record<UserItem['role'], string[]> = {
-  admin: ['user:list', 'user:add', 'user:edit', 'user:delete', 'dashboard:view', 'system:config'],
+  admin: [
+    'user:list',
+    'user:add',
+    'user:edit',
+    'user:delete',
+    'dashboard:view',
+    'system:config',
+  ],
   editor: ['user:list', 'user:add', 'user:edit', 'dashboard:view'],
   viewer: ['user:list', 'dashboard:view'],
 }
@@ -21,7 +28,9 @@ function seedUsers(): UserItem[] {
   const roles: UserItem['role'][] = ['admin', 'editor', 'viewer']
   return Array.from({ length: 23 }, (_, i) => ({
     id: i + 1,
-    name: ['张伟', '李娜', '王强', '刘洋', '陈静', '赵磊', '孙丽', '周杰'][i % 8] + (i + 1),
+    name:
+      ['张伟', '李娜', '王强', '刘洋', '陈静', '赵磊', '孙丽', '周杰'][i % 8] +
+      (i + 1),
     email: `user${i + 1}@example.com`,
     role: roles[i % 3],
     status: i % 5 === 0 ? 'disabled' : 'active',
@@ -43,10 +52,18 @@ export function saveUsers(users: UserItem[]): void {
   localStorage.setItem(USERS_KEY, JSON.stringify(users))
 }
 
-export function verifyAccount(username: string, password: string): UserInfo | null {
+export function verifyAccount(
+  username: string,
+  password: string,
+): UserInfo | null {
   const acc = accounts[username]
   if (!acc || acc.password !== password) return null
-  return { id: 1, name: username, role: acc.role, permissions: rolePermissions[acc.role] }
+  return {
+    id: 1,
+    name: username,
+    role: acc.role,
+    permissions: rolePermissions[acc.role],
+  }
 }
 
 export function getUserInfoByToken(subject: string): UserInfo | null {
@@ -65,19 +82,29 @@ interface TokenPayload {
 
 const TOKEN_SECRET_TAG = 'mock-token'
 
-export function issueToken(subject: string, type: TokenPayload['type']): string {
+export function issueToken(
+  subject: string,
+  type: TokenPayload['type'],
+): string {
   const payload: TokenPayload = {
     sub: subject,
     type,
-    exp: Date.now() + (type === 'access' ? 2 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000),
+    exp:
+      Date.now() +
+      (type === 'access' ? 2 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000),
   }
   return `${TOKEN_SECRET_TAG}.${btoa(JSON.stringify(payload))}`
 }
 
-export function verifyToken(token: string | null, expectType: TokenPayload['type']): TokenPayload | null {
+export function verifyToken(
+  token: string | null,
+  expectType: TokenPayload['type'],
+): TokenPayload | null {
   if (!token || !token.startsWith(TOKEN_SECRET_TAG + '.')) return null
   try {
-    const payload = JSON.parse(atob(token.slice(TOKEN_SECRET_TAG.length + 1))) as TokenPayload
+    const payload = JSON.parse(
+      atob(token.slice(TOKEN_SECRET_TAG.length + 1)),
+    ) as TokenPayload
     if (payload.type !== expectType || payload.exp < Date.now()) return null
     return payload
   } catch {

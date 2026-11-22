@@ -1,6 +1,8 @@
 // Axios 请求层：统一 token 注入、响应解包、错误处理、401 无感刷新
 import axios, {
-  type AxiosError, type AxiosRequestConfig, type InternalAxiosRequestConfig,
+  type AxiosError,
+  type AxiosRequestConfig,
+  type InternalAxiosRequestConfig,
 } from 'axios'
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
@@ -20,10 +22,8 @@ export const pendingCount = ref(0)
 const TOKEN_KEY = 'admin_token'
 const REFRESH_KEY = 'admin_refresh_token'
 
-
 // 给 config 加一个标记，防止同一请求刷新后再次 401 时无限重试
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean }
-
 
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
@@ -37,7 +37,6 @@ export const tokenStore = {
     localStorage.removeItem(REFRESH_KEY)
   },
 }
-
 
 // 内部实例：拦截器只做横切逻辑（token / 错误 / 401），不解包数据
 const instance = axios.create({ baseURL: '/api', timeout: 10000 })
@@ -54,7 +53,6 @@ instance.interceptors.request.use((config) => {
 let isRefreshing = false
 let waitQueue: Array<(token: string) => void> = []
 
-
 async function refreshToken(): Promise<string> {
   const refresh = tokenStore.getRefresh()
   if (!refresh) throw new Error('no refresh token')
@@ -69,7 +67,6 @@ async function refreshToken(): Promise<string> {
   tokenStore.set(data.data.token)
   return data.data.token
 }
-
 
 function redirectToLogin() {
   tokenStore.clear()
@@ -87,7 +84,10 @@ instance.interceptors.response.use(
     if (!res || typeof res.code !== 'number') {
       const url = response.config.url || ''
       const contentType = String(response.headers?.['content-type'] || '')
-      console.error(`[请求异常] ${url} 返回的不是约定 JSON，content-type=${contentType}`, res)
+      console.error(
+        `[请求异常] ${url} 返回的不是约定 JSON，content-type=${contentType}`,
+        res,
+      )
       ElMessage.error(`请求异常：${url}（未返回 JSON）`)
       return Promise.reject(new Error(`响应格式异常: ${url}`))
     }
@@ -107,7 +107,7 @@ instance.interceptors.response.use(
       // isRefreshCall：如果这个 401 本身就是刷新 token 接口 `/auth/refresh` 报的 401 → 不处理，直接跳转登录（refreshToken 也失效了）
       // original._retry：标记这个请求**已经重放过一次**，防止无限循环；重放过还 401，直接登出
       // 没有 refreshToken → 直接去登录
-      
+
       if (original._retry || !tokenStore.getRefresh()) {
         redirectToLogin()
         return Promise.reject(error)

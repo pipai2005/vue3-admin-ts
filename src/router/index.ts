@@ -31,7 +31,11 @@ export async function injectDynamicRoutes() {
   })
 
   // 兜底路由必须最后注入，否则刷新未知路径会先匹配到 404
-  router.addRoute({ path: '/:pathMatch(.*)*', name: 'NotFoundCatchAll', redirect: '/404' })
+  router.addRoute({
+    path: '/:pathMatch(.*)*',
+    name: 'NotFoundCatchAll',
+    redirect: '/404',
+  })
   names.push('NotFoundCatchAll')
 
   userStore.markRoutesLoaded(names)

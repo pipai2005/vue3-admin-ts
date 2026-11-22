@@ -45,7 +45,8 @@ export default defineConfig({
           // 且已按需引入（core + 2 种图表 + CanvasRenderer），532KB 已是合理体积。
           // 曾尝试把 zrender 再拆一层，但 Rolldown 的 manualChunks 对 echarts 内部
           // 引用的 zrender 不生效（无独立 chunk 产出），故保留现状。
-          if (id.includes('/echarts/') || id.includes('/zrender/')) return 'echarts'
+          if (id.includes('/echarts/') || id.includes('/zrender/'))
+            return 'echarts'
         },
       },
     },

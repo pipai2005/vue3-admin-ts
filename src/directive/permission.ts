@@ -7,7 +7,9 @@ export const permission: Directive<HTMLElement, string | string[]> = {
     const store = useUserStore()
     // 用 watchEffect 而非一次性判断：权限数据异步回来后也能正确响应
     watchEffect(() => {
-      const codes = Array.isArray(binding.value) ? binding.value : [binding.value]
+      const codes = Array.isArray(binding.value)
+        ? binding.value
+        : [binding.value]
       const allowed = codes.some((c) => store.permissions.includes(c))
       if (!allowed) el.remove()
     })
