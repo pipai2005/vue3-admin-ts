@@ -76,7 +76,7 @@ const router = useRouter()
   padding: 0 28px;
   border: none;
   background: var(--app-gradient);
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 8px 20px rgba(92, 181, 167, 0.22);
   font-weight: 600;
 }
 </style>

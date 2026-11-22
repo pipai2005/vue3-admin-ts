@@ -161,7 +161,7 @@ async function handleLogin() {
   max-width: 46%;
   min-height: 100vh;
   overflow: hidden;
-  background: linear-gradient(150deg, #1e1b4b 0%, #3b2f8f 45%, #6d4bd6 100%);
+  background: linear-gradient(150deg, #2f6059 0%, #5cb5a7 55%, #96dcd0 100%);
   color: #fff;
 }
 
@@ -183,7 +183,7 @@ async function handleLogin() {
   height: 420px;
   top: -140px;
   right: -120px;
-  background: radial-gradient(circle at 30% 30%, rgba(167, 139, 250, 0.55), rgba(99, 102, 241, 0) 70%);
+  background: radial-gradient(circle at 30% 30%, rgba(198, 240, 232, 0.5), rgba(92, 181, 167, 0) 70%);
 }
 
 .orb-2 {
@@ -191,7 +191,7 @@ async function handleLogin() {
   height: 340px;
   bottom: -120px;
   left: -80px;
-  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.4), rgba(99, 102, 241, 0) 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(150, 220, 208, 0.32), rgba(92, 181, 167, 0) 70%);
 }
 
 .grid-lines {
@@ -226,8 +226,8 @@ async function handleLogin() {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #818cf8, #a78bfa);
-  box-shadow: 0 8px 24px rgba(129, 140, 248, 0.4);
+  background: linear-gradient(135deg, #8ad2c5, #5cb5a7);
+  box-shadow: 0 8px 24px rgba(92, 181, 167, 0.3);
   font-size: 22px;
 }
 
@@ -403,13 +403,13 @@ async function handleLogin() {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 4px;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.32);
+  box-shadow: 0 8px 20px rgba(92, 181, 167, 0.24);
   transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .submit-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.42);
+  box-shadow: 0 12px 26px rgba(92, 181, 167, 0.32);
 }
 
 .submit-btn:active {

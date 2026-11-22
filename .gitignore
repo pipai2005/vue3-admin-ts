@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Tool / workspace data (not project source)
+.workbuddy/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

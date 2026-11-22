@@ -36,7 +36,7 @@ const userStore = useUserStore()
   box-shadow: var(--app-shadow-sm);
 }
 .config-card :deep(.el-card__header) {
-  padding: 18px 22px;
+  padding: 18px 20px;
   border-bottom: 1px solid var(--app-border-light);
 }
 .title-wrap {

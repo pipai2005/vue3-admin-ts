@@ -26,12 +26,12 @@ onMounted(async () => {
 const chartColors = computed(() => {
   const dark = themeStore.isDark()
   return {
-    axis: dark ? '#64748b' : '#94a3b8',
-    split: dark ? '#2d3340' : '#eef2f7',
-    text: dark ? '#e2e8f0' : '#1e293b',
-    legend: dark ? '#94a3b8' : '#64748b',
-    primary: dark ? '#818cf8' : '#6366f1',
-    palette: ['#6366f1', '#8b5cf6', '#10b981', '#f59e0b'],
+    axis: dark ? '#71837e' : '#a3b3af',
+    split: dark ? '#2c3a36' : '#edf3f1',
+    text: dark ? '#dfe8e5' : '#3a4a46',
+    legend: dark ? '#96a7a2' : '#71827d',
+    primary: dark ? '#7fd3c4' : '#5cb5a7',
+    palette: ['#5cb5a7', '#8ad2c5', '#7bbf9f', '#e8ac57'],
   }
 })
 
@@ -98,7 +98,7 @@ const categoryOption = computed<EChartsCoreOption>(() => {
     <!-- 统计卡片 -->
     <el-row :gutter="20" class="stat-row">
       <el-col :span="8">
-        <div class="stat-card stat-indigo">
+        <div class="stat-card stat-teal">
           <div class="stat-icon"><el-icon><User /></el-icon></div>
           <div class="stat-body">
             <span class="stat-label">用户总数</span>
@@ -108,7 +108,7 @@ const categoryOption = computed<EChartsCoreOption>(() => {
         </div>
       </el-col>
       <el-col :span="8">
-        <div class="stat-card stat-violet">
+        <div class="stat-card stat-cyan">
           <div class="stat-icon"><el-icon><ShoppingCart /></el-icon></div>
           <div class="stat-body">
             <span class="stat-label">订单数</span>
@@ -135,7 +135,7 @@ const categoryOption = computed<EChartsCoreOption>(() => {
         <el-card shadow="never" class="panel-card">
           <template #header>
             <div class="panel-title">
-              <span class="panel-icon indigo"><el-icon><DataLine /></el-icon></span>
+              <span class="panel-icon teal"><el-icon><DataLine /></el-icon></span>
               <div><strong>近 7 日趋势</strong><small>访问量变化概览</small></div>
             </div>
           </template>
@@ -146,7 +146,7 @@ const categoryOption = computed<EChartsCoreOption>(() => {
         <el-card shadow="never" class="panel-card">
           <template #header>
             <div class="panel-title">
-              <span class="panel-icon violet"><el-icon><PieChart /></el-icon></span>
+              <span class="panel-icon cyan"><el-icon><PieChart /></el-icon></span>
               <div><strong>来源分布</strong><small>各渠道占比</small></div>
             </div>
           </template>
@@ -220,9 +220,9 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   opacity: 0.5;
   pointer-events: none;
 }
-.stat-indigo::after { background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 70%); }
-.stat-violet::after { background: radial-gradient(circle, rgba(139, 92, 246, 0.12), transparent 70%); }
-.stat-emerald::after { background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 70%); }
+.stat-teal::after { background: radial-gradient(circle, rgba(92, 181, 167, 0.10), transparent 70%); }
+.stat-cyan::after { background: radial-gradient(circle, rgba(106, 178, 190, 0.10), transparent 70%); }
+.stat-emerald::after { background: radial-gradient(circle, rgba(75, 191, 152, 0.10), transparent 70%); }
 
 .stat-icon {
   display: grid;
@@ -233,9 +233,9 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   color: #fff;
   font-size: 24px;
 }
-.stat-indigo .stat-icon { background: linear-gradient(135deg, #6366f1, #818cf8); box-shadow: 0 8px 18px rgba(99, 102, 241, 0.32); }
-.stat-violet .stat-icon { background: linear-gradient(135deg, #8b5cf6, #a78bfa); box-shadow: 0 8px 18px rgba(139, 92, 246, 0.32); }
-.stat-emerald .stat-icon { background: linear-gradient(135deg, #10b981, #34d399); box-shadow: 0 8px 18px rgba(16, 185, 129, 0.32); }
+.stat-teal .stat-icon { background: linear-gradient(135deg, #5cb5a7, #96dcd0); box-shadow: 0 8px 18px rgba(92, 181, 167, 0.24); }
+.stat-cyan .stat-icon { background: linear-gradient(135deg, #6ab2be, #a3dce2); box-shadow: 0 8px 18px rgba(106, 178, 190, 0.24); }
+.stat-emerald .stat-icon { background: linear-gradient(135deg, #4bbf98, #8fdcc0); box-shadow: 0 8px 18px rgba(75, 191, 152, 0.24); }
 
 .stat-body {
   display: flex;
@@ -260,7 +260,7 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   box-shadow: var(--app-shadow-sm);
 }
 .panel-card :deep(.el-card__header) {
-  padding: 18px 22px;
+  padding: 18px 20px;
   border-bottom: 1px solid var(--app-border-light);
 }
 .panel-title {
@@ -276,8 +276,8 @@ const categoryOption = computed<EChartsCoreOption>(() => {
   border-radius: 10px;
   font-size: 18px;
 }
-.panel-icon.indigo { background: var(--app-gradient-soft); color: var(--app-primary); }
-.panel-icon.violet { background: linear-gradient(135deg, #f5f3ff, #ede9fe); color: #8b5cf6; }
+.panel-icon.teal { background: var(--app-gradient-soft); color: var(--app-primary); }
+.panel-icon.cyan { background: linear-gradient(135deg, #f0fbfc, #dff4f6); color: #5a9fab; }
 .panel-title strong {
   display: block;
   font-size: 15px;

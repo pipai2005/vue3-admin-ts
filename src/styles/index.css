@@ -4,104 +4,105 @@
    - 组件样式一律用 var(--app-*)，主题切换只需切 <html> class。
    - 同时补全 Element Plus 的 --el-color-* 色阶：项目为按需引入、
      未加载全量 CSS，故主色必须在此统一定义，否则按钮/激活态仍是默认蓝。
+   - 配色：淡雅薄荷青（低饱和、高明度），简约清新。
    ============================================================ */
 
 :root {
-  /* ---------- 品牌色（Indigo 靛蓝紫，比默认 Element 蓝更现代） ---------- */
-  --app-primary: #6366f1;
-  --app-primary-light: #818cf8;
-  --app-primary-dark: #4f46e5;
-  --app-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-  --app-gradient-soft: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  /* ---------- 品牌色（淡雅薄荷青） ---------- */
+  --app-primary: #5cb5a7;
+  --app-primary-light: #8ad2c5;
+  --app-primary-dark: #3e9385;
+  --app-gradient: linear-gradient(135deg, #6ec5b6 0%, #96dcd0 100%);
+  --app-gradient-soft: linear-gradient(135deg, #f4fbfa 0%, #ebf7f4 100%);
 
-  /* ---------- 语义色 ---------- */
-  --app-success: #10b981;
-  --app-warning: #f59e0b;
-  --app-danger: #ef4444;
+  /* ---------- 语义色（功能性色彩，略降饱和但保持可辨识） ---------- */
+  --app-success: #4bbf98;
+  --app-warning: #e8ac57;
+  --app-danger: #e57373;
 
-  /* ---------- 表面与文字 ---------- */
-  --app-bg: #f4f5fb;
+  /* ---------- 表面与文字（中性偏青灰，柔和） ---------- */
+  --app-bg: #f7faf9;
   --app-surface: #ffffff;
-  --app-surface-2: #fafbff;
-  --app-text: #1e293b;
-  --app-text-secondary: #64748b;
-  --app-text-placeholder: #94a3b8;
-  --app-border: #e8ebf2;
-  --app-border-light: #f0f2f8;
+  --app-surface-2: #f3f8f7;
+  --app-text: #2f3d3a;
+  --app-text-secondary: #6b7a76;
+  --app-text-placeholder: #9aa8a4;
+  --app-border: #e5edea;
+  --app-border-light: #f1f6f4;
 
-  /* ---------- 侧栏 ---------- */
-  --app-sidebar-bg: #1e1b4b;
-  --app-sidebar-text: #a5b4fc;
-  --app-sidebar-hover: #312e81;
-  --app-sidebar-active: #6366f1;
+  /* ---------- 侧栏（柔和青灰绿） ---------- */
+  --app-sidebar-bg: #2f6059;
+  --app-sidebar-text: #c2e4dc;
+  --app-sidebar-hover: #3f756c;
+  --app-sidebar-active: #4fa899;
 
   /* ---------- 图表（ECharts JS 侧取色参考，见 Dashboard chartColors） ---------- */
-  --app-chart-axis: #94a3b8;
-  --app-chart-split: #eef2f7;
+  --app-chart-axis: #a3b3af;
+  --app-chart-split: #edf3f1;
 
   /* ---------- 圆角 / 阴影 / 间距 ---------- */
   --app-radius-sm: 8px;
   --app-radius: 12px;
   --app-radius-lg: 16px;
-  --app-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --app-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --app-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --app-shadow-sm: 0 1px 3px rgba(47, 96, 89, 0.05), 0 1px 2px rgba(47, 96, 89, 0.03);
+  --app-shadow: 0 4px 16px rgba(47, 96, 89, 0.07), 0 1px 3px rgba(47, 96, 89, 0.04);
+  --app-shadow-lg: 0 12px 32px rgba(47, 96, 89, 0.10), 0 4px 12px rgba(47, 96, 89, 0.05);
 
   /* ---------- Element Plus 主色覆盖（按需引入无全量 CSS，必须在此定义） ---------- */
-  --el-color-primary: #6366f1;
-  --el-color-primary-light-3: #818cf8;
-  --el-color-primary-light-5: #a5b4fc;
-  --el-color-primary-light-7: #c7d2fe;
-  --el-color-primary-light-8: #dbe0ff;
-  --el-color-primary-light-9: #eef2ff;
-  --el-color-primary-dark-2: #4f46e5;
+  --el-color-primary: #5cb5a7;
+  --el-color-primary-light-3: #8ad2c5;
+  --el-color-primary-light-5: #a9e0d6;
+  --el-color-primary-light-7: #c7eee7;
+  --el-color-primary-light-8: #d9f4ef;
+  --el-color-primary-light-9: #eafaf7;
+  --el-color-primary-dark-2: #3e9385;
   --el-border-radius-base: 8px;
   --el-border-radius-small: 6px;
-  --el-border-color: #e8ebf2;
-  --el-border-color-light: #f0f2f8;
-  --el-text-color-primary: #1e293b;
-  --el-text-color-regular: #475569;
+  --el-border-color: #e5edea;
+  --el-border-color-light: #f1f6f4;
+  --el-text-color-primary: #2f3d3a;
+  --el-text-color-regular: #5a6965;
 }
 
 html.dark {
-  --app-primary: #818cf8;
-  --app-primary-light: #a5b4fc;
-  --app-primary-dark: #6366f1;
-  --app-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  --app-gradient-soft: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);
+  --app-primary: #7fd3c4;
+  --app-primary-light: #a3e2d6;
+  --app-primary-dark: #5cb5a7;
+  --app-gradient: linear-gradient(135deg, #3e9385 0%, #5cb5a7 100%);
+  --app-gradient-soft: linear-gradient(135deg, #1c3a35 0%, #244a43 100%);
 
-  --app-bg: #0f1117;
-  --app-surface: #1a1d26;
-  --app-surface-2: #222632;
-  --app-text: #e2e8f0;
-  --app-text-secondary: #94a3b8;
-  --app-text-placeholder: #64748b;
-  --app-border: #2d3340;
-  --app-border-light: #262b36;
+  --app-bg: #111917;
+  --app-surface: #18211f;
+  --app-surface-2: #1f2a27;
+  --app-text: #dfe8e5;
+  --app-text-secondary: #96a7a2;
+  --app-text-placeholder: #6d7e79;
+  --app-border: #2c3a36;
+  --app-border-light: #25312e;
 
-  --app-sidebar-bg: #12141c;
-  --app-sidebar-text: #a5b4fc;
-  --app-sidebar-hover: #22263a;
-  --app-sidebar-active: #6366f1;
+  --app-sidebar-bg: #142c28;
+  --app-sidebar-text: #a8cfc5;
+  --app-sidebar-hover: #1d413b;
+  --app-sidebar-active: #3e9385;
 
-  --app-chart-axis: #64748b;
-  --app-chart-split: #2d3340;
+  --app-chart-axis: #71837e;
+  --app-chart-split: #2c3a36;
 
   --app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --app-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   --app-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
 
-  --el-color-primary: #818cf8;
-  --el-color-primary-light-3: #6366f1;
-  --el-color-primary-light-5: #4f46e5;
-  --el-color-primary-light-7: #3730a3;
-  --el-color-primary-light-8: #312e81;
-  --el-color-primary-light-9: #1e1b4b;
-  --el-color-primary-dark-2: #a5b4fc;
-  --el-border-color: #2d3340;
-  --el-border-color-light: #262b36;
-  --el-text-color-primary: #e2e8f0;
-  --el-text-color-regular: #cbd5e1;
+  --el-color-primary: #7fd3c4;
+  --el-color-primary-light-3: #5cb5a7;
+  --el-color-primary-light-5: #4fa899;
+  --el-color-primary-light-7: #3e9385;
+  --el-color-primary-light-8: #357d71;
+  --el-color-primary-light-9: #2b665c;
+  --el-color-primary-dark-2: #a3e2d6;
+  --el-border-color: #2c3a36;
+  --el-border-color-light: #25312e;
+  --el-text-color-primary: #dfe8e5;
+  --el-text-color-regular: #b3c2bd;
 }
 
 *,

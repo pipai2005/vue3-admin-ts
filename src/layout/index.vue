@@ -19,8 +19,8 @@ const iconMap: Record<string, typeof Odometer> = { Odometer, User, Setting }
 
 // el-menu 的 background-color/text-color 是 prop，收具体色值而非 CSS 变量。
 // 依赖 themeStore.mode → 切主题时重算，菜单配色跟随（不能读 getComputedStyle，那不在响应式系统里）。
-const sidebarBg = computed(() => (themeStore.isDark() ? '#12141c' : '#1e1b4b'))
-const sidebarText = computed(() => '#a5b4fc')
+const sidebarBg = computed(() => (themeStore.isDark() ? '#142c28' : '#2f6059'))
+const sidebarText = computed(() => '#c2e4dc')
 
 // 菜单由「过滤后的动态路由」生成：路由和菜单共用同一份权限判定，不会错位
 const menuRoutes = computed(() => {
@@ -86,7 +86,7 @@ async function logout() {
 
           <span class="divider-v"></span>
 
-          <div class="user-card">
+          <div class="header-user-card">
             <span class="avatar">{{ avatarText }}</span>
             <div class="user-meta">
               <strong>{{ userStore.userInfo?.name }}</strong>
@@ -144,10 +144,10 @@ async function logout() {
   flex: 0 0 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  background: linear-gradient(135deg, #8ad2c5, #5cb5a7);
   color: #fff;
   font-size: 20px;
-  box-shadow: 0 6px 16px rgba(129, 140, 248, 0.4);
+  box-shadow: 0 6px 16px rgba(92, 181, 167, 0.32);
 }
 
 .brand-name {
@@ -173,8 +173,8 @@ async function logout() {
 }
 
 .side-menu :deep(.el-menu-item.is-active) {
-  background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+  background: linear-gradient(135deg, #5cb5a7, #3e9385) !important;
+  box-shadow: 0 6px 16px rgba(92, 181, 167, 0.3);
 }
 
 .side-menu :deep(.el-menu-item .el-icon) {
@@ -274,7 +274,7 @@ async function logout() {
   background: var(--app-border);
 }
 
-.user-card {
+.header-user-card {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -290,7 +290,7 @@ async function logout() {
   color: #fff;
   font-size: 15px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 12px rgba(92, 181, 167, 0.26);
 }
 
 .user-meta {

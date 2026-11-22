@@ -218,7 +218,7 @@ async function remove(data: unknown) {
   box-shadow: var(--app-shadow-sm);
 }
 .user-card :deep(.el-card__header) {
-  padding: 18px 22px;
+  padding: 18px 20px;
   border-bottom: 1px solid var(--app-border-light);
 }
 .header {
