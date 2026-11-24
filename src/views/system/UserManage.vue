@@ -157,20 +157,28 @@ async function remove(data: unknown) {
         </div>
         <div class="actions">
           <el-button
-            v-permission="'user:list'"
+            v-if="
+              userStore.permissionsLoaded &&
+              userStore.hasPermission('user:list')
+            "
             size="small"
             :loading="exporting"
             @click="exportAll"
             >导出全部</el-button
           >
           <el-button
-            v-permission="'user:list'"
+            v-if="
+              userStore.permissionsLoaded &&
+              userStore.hasPermission('user:list')
+            "
             size="small"
             @click="exportCurrent"
             >导出当前页</el-button
           >
           <el-button
-            v-permission="'user:add'"
+            v-if="
+              userStore.permissionsLoaded && userStore.hasPermission('user:add')
+            "
             type="primary"
             size="small"
             @click="openCreate"
@@ -224,7 +232,10 @@ async function remove(data: unknown) {
       <el-table-column label="操作" width="180" fixed="right">
         <template #default="{ row }">
           <el-button
-            v-permission="'user:edit'"
+            v-if="
+              userStore.permissionsLoaded &&
+              userStore.hasPermission('user:edit')
+            "
             link
             type="primary"
             size="small"
@@ -232,7 +243,10 @@ async function remove(data: unknown) {
             >编辑</el-button
           >
           <el-button
-            v-permission="'user:delete'"
+            v-if="
+              userStore.permissionsLoaded &&
+              userStore.hasPermission('user:delete')
+            "
             link
             type="danger"
             size="small"
@@ -240,7 +254,10 @@ async function remove(data: unknown) {
             >删除</el-button
           >
           <span
-            v-if="!userStore.hasPermission(['user:edit', 'user:delete'])"
+            v-if="
+              userStore.permissionsLoaded &&
+              !userStore.hasPermission(['user:edit', 'user:delete'])
+            "
             class="readonly"
             >只读</span
           >
